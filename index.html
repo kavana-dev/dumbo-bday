@@ -359,6 +359,111 @@
       <span class="mem-tag">Memory 01</span>
       <p class="quote">"Out of all the paths life could have routed me through, finding you is still my favorite update."</p>
     </div>
+    <button type="button" class="gold-btn" id="replayBtn">Replay Confetti 🎉</button>
+    <button type="button" class="secondary-btn" id="backBtn">← Back to Birthday Wish</button>
+  </section>
+
+  <script>
+    const skipJokes = ['Nice try, Dumboo!', 'Access denied', 'Tubelight alert!', 'Not an option'];
+    let dodgeCount = 0;
+
+    const skipBtn = document.getElementById('skipBtn');
+    const skipHint = document.getElementById('skipHint');
+
+    function dodgeSkip() {
+      const x = Math.random() * 110 - 55;
+      const y = Math.random() * 80 - 40;
+      skipBtn.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+      skipHint.textContent = skipJokes[dodgeCount % skipJokes.length];
+      dodgeCount = dodgeCount + 1;
+    }
+
+    skipBtn.addEventListener('mouseover', dodgeSkip);
+    skipBtn.addEventListener('touchstart', dodgeSkip, { passive: true });
+
+    function switchPage(fromId, toId, celebrate) {
+      document.getElementById(fromId).style.display = 'none';
+      document.getElementById(toId).style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (celebrate) {
+        launchConfetti();
+      }
+    }
+
+    document.getElementById('openBtn').addEventListener('click', function () {
+      switchPage('page1', 'page2', true);
+    });
+
+    document.getElementById('toMemoriesBtn').addEventListener('click', function () {
+      switchPage('page2', 'page3', true);
+    });
+
+    document.getElementById('backBtn').addEventListener('click', function () {
+      switchPage('page3', 'page2', false);
+    });
+
+    document.getElementById('replayBtn').addEventListener('click', function () {
+      launchConfetti();
+    });
+
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    const pieces = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#f5c451', '#ffffff', '#60a5fa', '#fb7185', '#34d399'];
+      for (let i = 0; i < 110; i++) {
+        pieces.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+          y: canvas.height * 0.25,
+          vx: (Math.random() - 0.5) * 9,
+          vy: Math.random() * -8 - 2,
+          size: Math.random() * 6 + 4,
+          color: colors[i % colors.length],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 10
+        });
+      }
+      if (animId === null) {
+        drawConfetti();
+      }
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = pieces.length - 1; i >= 0; i--) {
+        const p = pieces[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.22;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.restore();
+        if (p.y > canvas.height + 20) {
+          pieces.splice(i, 1);
+        }
+      }
+      if (pieces.length > 0) {
+        animId = requestAnimationFrame(drawConfetti);
+      } else {
+        animId = null;
+      }
+    }
+  </script>
+</body>
+</html>
 
     <div class="polaroid tilt-right">
       <img src="memory2.jpg" alt="Memory 2" />
