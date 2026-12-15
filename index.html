@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dumboo • 17 Dec Birthday</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #18223d 0%, #0b0f19 65%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 22px 14px 40px;
+      overflow-x: hidden;
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 410px;
+      background: rgba(19, 26, 44, 0.92);
+      border: 1px solid rgba(245, 196, 81, 0.28);
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      animation: fadeUp 0.5s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    #page1 {
+      margin-top: 8vh;
+    }
+
+    #page2, #page3 {
+      display: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 196, 81, 0.14);
+      color: #f5c451;
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      font-family: monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .gift-icon {
+      font-size: 3rem;
+      margin-bottom: 6px;
+      display: inline-block;
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .gold {
+      color: #f5c451;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .terminal {
+      background: #090d16;
+      border: 1px solid rgba(245, 196, 81, 0.22);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: left;
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: #7ee787;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      position: relative;
+      min-height: 50px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #f5c451, #e09f24);
+      color: #111827;
+      width: 100%;
+      box-shadow: 0 6px 18px rgba(245, 196, 81, 0.28);
+    }
+
+    #openBtn {
+      flex: 1;
+    }
+
+    #skipBtn {
+      background: #1f2937;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.14s ease;
+    }
+
+    #skipHint {
+      min-height: 18px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #f5c451;
+      font-family: monospace;
+    }
+
+    /* Page 2: 2 Solo Photos */
+    .solo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .solo-frame {
+      background: #0f172a;
+      border: 1.5px solid rgba(245, 196, 81, 0.55);
+      border-radius: 14px;
+      padding: 5px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .solo-frame img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      background: #1e293b;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: #0d1323;
+      border: 1px solid #26324d;
+      border-radius: 10px;
+      padding: 8px 4px;
+    }
+
+    .stat strong {
+      display: block;
+      color: #f5c451;
+      font-size: 0.92rem;
+    }
+
+    .stat span {
+      font-size: 0.7rem;
+      color: #94a3b8;
+    }
+
+    .wish-box {
+      background: #0d1323;
+      border-left: 3px solid #f5c451;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: left;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    /* Page 3: 5 Polaroid Memories */
+    .polaroid {
+      background: #fffdf7;
+      color: #1e293b;
+      padding: 10px 10px 14px;
+      border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      margin-bottom: 20px;
+      text-align: left;
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid.tilt-left {
+      transform: rotate(-1.4deg);
+    }
+
+    .polaroid.tilt-right {
+      transform: rotate(1.4deg);
+    }
+
+    .polaroid:hover,
+    .polaroid:active {
+      transform: rotate(0deg) scale(1.01);
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 225px;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+      background: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .mem-tag {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.72rem;
+      color: #b45309;
+      background: #fef3c7;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .quote {
+      font-size: 0.89rem;
+      line-height: 1.5;
+      color: #1f2937;
+      font-style: italic;
+    }
+
+    .closing-note {
+      background: rgba(245, 196, 81, 0.12);
+      border: 1px solid rgba(245, 196, 81, 0.4);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: #fef3c7;
+      margin: 6px 0 16px;
+    }
+
+    .secondary-btn {
+      background: #1e293b;
+      color: #f5c451;
+      border: 1px solid rgba(245, 196, 81, 0.4);
+      width: 100%;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <!-- PAGE 1: UNLOCK SCREEN -->
+  <section class="page" id="page1">
+    <div class="gift-icon">🎁</div><br />
+    <div class="badge">17 DEC • FIRST BIRTHDAY TOGETHER</div>
+    <h1><span class="gold">Dumboo</span>, Your Birthday Build Is Ready</h1>
+    <p class="subtitle">Compiled specially for my favorite Tubelight. Tap below to unlock your midnight surprise.</p>
+
+    <div class="terminal">
+      &gt; user: Sujal (aka Babu)<br />
+      &gt; status: Cutiepieeeeeeeeeee<br />
+      &gt; milestone: 1st Birthday Together<br />
+      &gt; payload: ready_to_open()
+    </div>
+
+    <div class="btn-row">
+      <button class="gold-btn" id="openBtn" onclick="openGift()">Open Surprise Gift 🎁</button>
+      <button id="skipBtn" ontouchstart="dodgeSkip()" onmouseover="dodgeSkip()">Skip</button>
+    </div>
+    <div id="skipHint"></div>
+  </section>
+
+  <!-- PAGE 2: SOLO PHOTOS & BIRTHDAY WISH -->
+  <section class="page" id="page2">
+    <div class="badge">UNLOCKED • 17 DECEMBER</div>
+    <h1>Happy Birthday, <span class="gold">Sujal</span> 🎂</h1>
+    <p class="subtitle">To my Babu, my Tubelight, and my Cutiepieeeeeeeeeee</p>
+
+    <div class="solo-grid">
+      <div class="solo-frame">
+        <img src="sujal1.jpg" alt="Sujal solo photo 1" />
+      </div>
+      <div class="solo-frame">
+        <img src="sujal2.jpg" alt="Sujal solo photo 2" />
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>0</strong><span>Bugs Today</span></div>
+      <div class="stat"><strong>100%</strong><span>Tubelight</span></div>
+      <div class="stat"><strong>#1</strong><span>My Favorite</span></div>
+    </div>
+
+    <div class="wish-box">
+      Happy Birthday, Dumboo! May this new year bring you huge wins, zero syntax errors, peaceful days, and every dream you are working so hard for. Keep smiling the way you do—celebrating your first birthday together already makes today my favorite date on the calendar.
+    </div>
+
+    <button class="gold-btn" onclick="switchPage('page2', 'page3', true)">Unlock Our Memories →</button>
+  </section>
+
+  <!-- PAGE 3: 5 COUPLE MEMORIES WITH QUOTES -->
+  <section class="page" id="page3">
+    <div class="badge">MEMORY LOG • 01 TO 05</div>
+    <h1>Us, <span class="gold">Babu</span> ❤️</h1>
+    <p class="subtitle">Five little frames from our favorite story so far</p>
+
+    <div class="polaroid tilt-left">
+      <img src="memory1.jpg" alt="Memory 1" />
+      <span class="mem-tag">Memory 01</span>
+      <p class="quote">"Out of all the paths life could have routed me through, finding you is still my favorite update."</p>
+    </div>
+
+    <div class="polaroid tilt-right">
+      <img src="memory2.jpg" alt="Memory 2" />
+      <span class="mem-tag">Memory 02</span>
+      <p class="quote">"You might be my Tubelight sometimes, yet you somehow light up every single room I walk into."</p>
+    </div>
+
+    <div class="polaroid tilt-left">
+      <img src="memory3.jpg" alt="Memory 3" />
+      <span class="mem-tag">Memory 03</span>
+      <p class="quote">"Some people arrive quietly and suddenly become the best part of every ordinary day."</p>
+    </div>
+
+    <div class="polaroid tilt-right">
+      <img src="memory4.jpg" alt="Memory 4" />
+      <span class="mem-tag">Memory 04</span>
+      <p class="quote">"No matter how busy life or deadlines get, you are always my calmest place to come back to."</p>
+    </div>
+
+    <div class="polaroid tilt-left">
+      <img src="memory5.jpg" alt="Memory 5" />
+      <span class="mem-tag">Memory 05</span>
+      <p class="quote">"First birthday celebrating you as mine, Cutiepieeeeeeeeeee—and our best chapters are still ahead."</p>
+    </div>
+
+    <div class="closing-note">
