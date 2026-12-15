@@ -161,7 +161,6 @@
       font-family: monospace;
     }
 
-    /* Page 2: 2 Solo Photos */
     .solo-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -223,7 +222,6 @@
       margin-bottom: 18px;
     }
 
-    /* Page 3: 5 Polaroid Memories */
     .polaroid {
       background: #fffdf7;
       color: #1e293b;
@@ -299,7 +297,6 @@
 <body>
   <canvas id="confetti"></canvas>
 
-  <!-- PAGE 1: UNLOCK SCREEN -->
   <section class="page" id="page1">
     <div class="gift-icon">🎁</div><br />
     <div class="badge">17 DEC • FIRST BIRTHDAY TOGETHER</div>
@@ -307,20 +304,19 @@
     <p class="subtitle">Compiled specially for my favorite Tubelight. Tap below to unlock your midnight surprise.</p>
 
     <div class="terminal">
-      &gt; user: Sujal (aka Babu)<br />
+      &gt; user: babuuuu My Love<br />
       &gt; status: Cutiepieeeeeeeeeee<br />
       &gt; milestone: 1st Birthday Together<br />
       &gt; payload: ready_to_open()
     </div>
 
     <div class="btn-row">
-      <button class="gold-btn" id="openBtn" onclick="openGift()">Open Surprise Gift 🎁</button>
-      <button id="skipBtn" ontouchstart="dodgeSkip()" onmouseover="dodgeSkip()">Skip</button>
+      <button type="button" class="gold-btn" id="openBtn">Open Surprise Gift 🎁</button>
+      <button type="button" id="skipBtn">Skip</button>
     </div>
     <div id="skipHint"></div>
   </section>
 
-  <!-- PAGE 2: SOLO PHOTOS & BIRTHDAY WISH -->
   <section class="page" id="page2">
     <div class="badge">UNLOCKED • 17 DECEMBER</div>
     <h1>Happy Birthday, <span class="gold">Sujal</span> 🎂</h1>
@@ -345,10 +341,9 @@
       Happy Birthday, Dumboo! May this new year bring you huge wins, zero syntax errors, peaceful days, and every dream you are working so hard for. Keep smiling the way you do—celebrating your first birthday together already makes today my favorite date on the calendar.
     </div>
 
-    <button class="gold-btn" onclick="switchPage('page2', 'page3', true)">Unlock Our Memories →</button>
+    <button type="button" class="gold-btn" id="toMemoriesBtn">Unlock Our Memories →</button>
   </section>
 
-  <!-- PAGE 3: 5 COUPLE MEMORIES WITH QUOTES -->
   <section class="page" id="page3">
     <div class="badge">MEMORY LOG • 01 TO 05</div>
     <h1>Us, <span class="gold">Babu</span> ❤️</h1>
@@ -359,9 +354,38 @@
       <span class="mem-tag">Memory 01</span>
       <p class="quote">"Out of all the paths life could have routed me through, finding you is still my favorite update."</p>
     </div>
+
+    <div class="polaroid tilt-right">
+      <img src="memory2.jpg" alt="Memory 2" />
+      <span class="mem-tag">Memory 02</span>
+      <p class="quote">"You might be my Tubelight sometimes, yet you somehow light up every single room I walk into."</p>
+    </div>
+
+    <div class="polaroid tilt-left">
+      <img src="memory3.jpg" alt="Memory 3" />
+      <span class="mem-tag">Memory 03</span>
+      <p class="quote">"Some people arrive quietly and suddenly become the best part of every ordinary day."</p>
+    </div>
+
+    <div class="polaroid tilt-right">
+      <img src="memory4.jpg" alt="Memory 4" />
+      <span class="mem-tag">Memory 04</span>
+      <p class="quote">"No matter how busy life or deadlines get, you are always my calmest place to come back to."</p>
+    </div>
+
+    <div class="polaroid tilt-left">
+      <img src="memory5.jpg" alt="Memory 5" />
+      <span class="mem-tag">Memory 05</span>
+      <p class="quote">"First birthday celebrating you as mine, Cutiepieeeeeeeeeee—and our best chapters are still ahead."</p>
+    </div>
+
+    <div class="closing-note">
+      Happy Birthday once again, Dumboo. Thank you for the laughs, the care, and making this first birthday together feel so special. Always cheering for you, Babu.
+    </div>
+
     <button type="button" class="gold-btn" id="replayBtn">Replay Confetti 🎉</button>
     <button type="button" class="secondary-btn" id="backBtn">← Back to Birthday Wish</button>
-  </section>
+    </section>
 
   <script>
     const skipJokes = ['Nice try, Dumboo!', 'Access denied', 'Tubelight alert!', 'Not an option'];
@@ -464,29 +488,3 @@
   </script>
 </body>
 </html>
-
-    <div class="polaroid tilt-right">
-      <img src="memory2.jpg" alt="Memory 2" />
-      <span class="mem-tag">Memory 02</span>
-      <p class="quote">"You might be my Tubelight sometimes, yet you somehow light up every single room I walk into."</p>
-    </div>
-
-    <div class="polaroid tilt-left">
-      <img src="memory3.jpg" alt="Memory 3" />
-      <span class="mem-tag">Memory 03</span>
-      <p class="quote">"Some people arrive quietly and suddenly become the best part of every ordinary day."</p>
-    </div>
-
-    <div class="polaroid tilt-right">
-      <img src="memory4.jpg" alt="Memory 4" />
-      <span class="mem-tag">Memory 04</span>
-      <p class="quote">"No matter how busy life or deadlines get, you are always my calmest place to come back to."</p>
-    </div>
-
-    <div class="polaroid tilt-left">
-      <img src="memory5.jpg" alt="Memory 5" />
-      <span class="mem-tag">Memory 05</span>
-      <p class="quote">"First birthday celebrating you as mine, Cutiepieeeeeeeeeee—and our best chapters are still ahead."</p>
-    </div>
-
-    <div class="closing-note">
